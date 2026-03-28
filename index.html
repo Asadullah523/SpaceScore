@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero-G Zone — Antigravity Space Game</title>
+    <meta name="description" content="A fun zero-gravity browser game where you collect power cores as an astronaut floating in a space station. Play now!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ═══════════ STAR BACKGROUND ═══════════ -->
+    <canvas id="starfield"></canvas>
+
+    <!-- ═══════════ LANDING SCREEN ═══════════ -->
+    <div id="landing-screen" class="screen active">
+        <div class="landing-content">
+            <div class="title-wrapper">
+                <h1 class="game-title">
+                    <span class="title-zero">ZERO</span><span class="title-dash">-</span><span class="title-g">G</span>
+                    <br>
+                    <span class="title-zone">ZONE</span>
+                </h1>
+                <p class="tagline">Collect power cores. Dodge space junk. Defy gravity.</p>
+            </div>
+
+            <div class="astronaut-preview" id="astronaut-preview"></div>
+
+            <button id="play-btn" class="neon-btn play-btn" onclick="startGame()">
+                <span>▶ PLAY</span>
+            </button>
+
+            <button class="neon-btn leaderboard-btn" onclick="showScreen('leaderboard-screen')">
+                <span>🏆 LEADERBOARD</span>
+            </button>
+
+            <div class="controls-hint">
+                <p>🎮 WASD / Arrow Keys &nbsp;|&nbsp; 📱 Touch Controls</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ GAME SCREEN ═══════════ -->
+    <div id="game-screen" class="screen">
+        <canvas id="game-canvas"></canvas>
+
+        <!-- HUD Overlay -->
+        <div id="hud">
+            <div class="hud-item hud-score">
+                <span class="hud-label">SCORE</span>
+                <span class="hud-value" id="hud-score">0</span>
+            </div>
+            <div class="hud-item hud-timer">
+                <span class="hud-label">TIME</span>
+                <span class="hud-value" id="hud-timer">60</span>
+            </div>
+            <div class="hud-item hud-lives">
+                <span class="hud-label">LIVES</span>
+                <span class="hud-value" id="hud-lives">❤️❤️❤️</span>
+            </div>
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div id="touch-controls">
+            <button class="touch-btn" id="touch-up" data-dir="up">▲</button>
+            <div class="touch-row">
+                <button class="touch-btn" id="touch-left" data-dir="left">◀</button>
+                <button class="touch-btn" id="touch-down" data-dir="down">▼</button>
+                <button class="touch-btn" id="touch-right" data-dir="right">▶</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ GAME OVER SCREEN ═══════════ -->
+    <div id="gameover-screen" class="screen">
+        <div class="gameover-content">
+            <h2 class="gameover-title">GAME OVER</h2>
+
+            <div class="final-score-display">
+                <span class="final-label">FINAL SCORE</span>
+                <span class="final-score" id="final-score">0</span>
+            </div>
+
+            <div class="name-input-wrapper">
+                <label for="player-name">ENTER YOUR NAME</label>
+                <input type="text" id="player-name" maxlength="12" placeholder="PILOT" autocomplete="off">
+            </div>
+
+            <div class="gameover-buttons">
+                <button class="neon-btn retry-btn" onclick="startGame()">
+                    <span>🔄 RETRY</span>
+                </button>
+                <button class="neon-btn" onclick="submitAndShowLeaderboard()">
+                    <span>💾 SAVE & VIEW SCORES</span>
+                </button>
+                <button class="neon-btn" onclick="showScreen('landing-screen')">
+                    <span>🏠 HOME</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════ LEADERBOARD SCREEN ═══════════ -->
+    <div id="leaderboard-screen" class="screen">
+        <div class="leaderboard-content">
+            <h2 class="leaderboard-title">🏆 LEADERBOARD</h2>
+
+            <div class="leaderboard-table-wrapper">
+                <table id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>PILOT</th>
+                            <th>SCORE</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                    </tbody>
+                </table>
+                <p id="leaderboard-empty" class="leaderboard-empty">No scores yet. Be the first pilot!</p>
+            </div>
+
+            <div class="leaderboard-buttons">
+                <button class="neon-btn" onclick="showScreen('landing-screen')">
+                    <span>🏠 HOME</span>
+                </button>
+                <button class="neon-btn danger-btn" onclick="clearLeaderboard()">
+                    <span>🗑️ CLEAR</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="leaderboard.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
